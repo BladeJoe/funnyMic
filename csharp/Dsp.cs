@@ -318,6 +318,26 @@ class Radio : Fx { // push-to-talk: key click and static while talking, then the
     }
 }
 
+class Band : Fx { // only the tones between two limits, with steep edges like a real radio link
+    readonly List<Biquad> f = new List<Biquad>();
+    public Band(double lo, double hi) { Add("hp", lo, 3); Add("lp", hi, 8); }
+    void Add(string kind, double hz, int n) { for (int k = 0; k < n; k++) f.Add(new Biquad(kind, hz, 0.5 / Math.Cos(Math.PI * (2 * k + 1) / (4 * n)))); } // Butterworth: flat until the edge
+    public override void Run(double[] x, Ctx c) { foreach (Biquad b in f) for (int i = 0; i < x.Length; i++) x[i] = b.Next(x[i]); }
+}
+
+class Gate : Fx { // silence while you are not talking, without any click or squelch
+    readonly double leak; double g; readonly double[] late = new double[2 * K.BLOCK]; int li;
+    public Gate(double strength) { leak = g = 1 - Math.Min(1, strength); }
+    public override void Run(double[] x, Ctx c) {
+        double to = c.Voice ? 1 : leak, k = c.Voice ? 0.01 : 0.0005; // opens in 2 ms, closes in 40 ms
+        for (int i = 0; i < x.Length; i++) {
+            double v = late[li]; late[li] = x[i]; if (++li == late.Length) li = 0; // 20 ms late, so the first sound is never cut off
+            g += (to - g) * k; if (g < 1e-6) g = 0;
+            x[i] = v * g;
+        }
+    }
+}
+
 class Chain {
     List<Fx> fx = new List<Fx>(); Ctx ctx = new Ctx();
     public Chain(string spec, double strength = 1) {
@@ -345,6 +365,8 @@ class Chain {
             case "battle": return new Battle(a[0] * s, a.Length > 1 ? a[1] : 1);
             case "hp": return Filter(n, Geo(20, a[0], m), 0.7071, 0);
             case "lp": return Filter(n, Geo(20000, a[0], m), 0.7071, 0);
+            case "band": return new Band(Geo(20, a[0], m), Geo(20000, a[1], m));
+            case "gate": return new Gate(s);
             case "peak": return Filter(n, a[0], a[2], a[1] * s);
             case "crush": return new Crush(Math.Max(Math.Min(a[0], 4), 16 + (a[0] - 16) * s), Math.Max(Math.Min(a[1], 2500), Geo(K.SR, a[1], s)));
             case "pitch": return new VoiceShift(a[0] * s, (a.Length > 1 ? a[1] : a[0] * 0.5) * s, a.Length > 2 ? a[2] * s : 0, 0, -1);

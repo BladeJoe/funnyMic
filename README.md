@@ -80,7 +80,9 @@ My Filter = pitch 4 ; drive 3 ; echo 200 0.4 0.4
 | `layer` | semitones, mix | adds a second, shifted voice |
 | `gain` | dB | louder or quieter |
 | `hp` / `lp` | Hz | cut lows / cut highs |
+| `band` | low Hz, high Hz | keeps only the tones in between, with steep edges like a real radio |
 | `peak` | Hz, dB, width (1 = normal) | boost one tone |
+| `gate` | none | silence while you are not talking, with no click or squelch |
 | `drive` / `clip` | amount | warm / harsh distortion |
 | `crush` | bits, sample rate | quality loss on purpose |
 | `vibrato` | speed, depth ms | wobbly pitch |

@@ -4,7 +4,7 @@
 # A line that starts with # is switched off.
 
 Clean (no filter) =
-Army Radio = hp 280 ; hp 280 ; lp 2400 ; lp 2400 ; comp -34 6 11 ; peak 900 5 0.8 ; drive 25 ; clip 2 ; radio 0 260 0 ; hp 250 ; lp 2500 ; lp 2500 ; lp 2700 ; gain -1
+Army Radio = gate ; band 240 2700 ; peak 850 8 0.5 ; comp -34 6 11 ; drive 1 ; band 200 2700 ; gain 15 ; clip 1.2 ; gain 2
 Old Telephone = hp 400 ; hp 400 ; lp 3300 ; lp 3300 ; comp -28 4 6 ; peak 1100 6 1.2 ; drive 2 ; hum 50 0.004 ; crush 9 8000 ; lp 3600 ; lp 3600 ; gain 1
 Megaphone = hp 500 ; hp 500 ; lp 4500 ; comp -30 6 9 ; peak 1700 9 1.5 ; clip 4 ; echo 85 0.2 0.22 ; gain -4
 Potato Mic = hp 200 ; lp 1800 ; gain 10 ; crush 4 5000 ; hum 60 0.02 ; noise 0.01 ; lp 3000 ; gain -7
