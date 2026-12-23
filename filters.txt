@@ -1,0 +1,43 @@
+# FunnyMic filters. One per line:   Name = effect numbers ; effect numbers ; ...
+# Edit this file, restart the app, and your own filters show up in the list.
+# Effects run left to right. See README.md for what every effect and number does.
+# A line that starts with # is switched off.
+
+Clean (no filter) =
+Army Radio = hp 280 ; hp 280 ; lp 2400 ; lp 2400 ; comp -34 6 11 ; peak 900 5 0.8 ; drive 25 ; clip 2 ; radio 0 260 0 ; hp 250 ; lp 2500 ; lp 2500 ; lp 2700 ; gain -1
+Old Telephone = hp 400 ; hp 400 ; lp 3300 ; lp 3300 ; comp -28 4 6 ; peak 1100 6 1.2 ; drive 2 ; hum 50 0.004 ; crush 9 8000 ; lp 3600 ; lp 3600 ; gain 1
+Megaphone = hp 500 ; hp 500 ; lp 4500 ; comp -30 6 9 ; peak 1700 9 1.5 ; clip 4 ; echo 85 0.2 0.22 ; gain -4
+Potato Mic = hp 200 ; lp 1800 ; gain 10 ; crush 4 5000 ; hum 60 0.02 ; noise 0.01 ; lp 3000 ; gain -7
+Bad Wi-Fi = lp 6000 ; crush 8 12000 ; stutter 0.14 70 ; dropout 0.5 140 ; lp 5500 ; gain 1
+Robot = comp -28 3 5 ; vocoder 98 0.03 ; chorus 0.3 1.5 3 0.35 ; peak 2600 4 1 ; gain 4
+Granny = pitch 4 2.5 ; vibrato 5.2 0.45 ; trem 5.2 0.3 ; hp 230 ; peak 2900 4 1 ; lp 7500 ; gain 3
+Chipmunk = pitch 10 6 ; hp 250 ; comp -26 3 4 ; gain 8
+Demon = pitch -7 -4 0.5 ; layer -5 0.5 ; comp -28 3 5 ; drive 1.5 ; reverb 0.86 0.22 ; gain 5
+Alien = pitch 5 -4 ; ring 75 0.35 ; chorus 1.1 2 4 0.5 ; echo 95 0.3 0.2 ; reverb 0.75 0.12 ; gain 8
+Underwater = lp 800 ; lp 800 ; peak 420 5 1 ; gain 5 ; vibrato 1.1 3 ; bubbles 4 0.12 ; reverb 0.6 0.18 ; gain -5
+Stadium Announcer = pitch -2 -1.5 ; hp 110 ; comp -28 4 7 ; peak 2800 4 1 ; echo 340 0.3 0.22 ; reverb 0.92 0.22 ; gain 7
+Drunk = pitch -2 -1.5 ; vibrato 0.5 12 ; vibrato 1.7 3 ; lp 6000 ; gain 2
+Creepy Whisper = hp 200 ; comp -30 3 8 ; vocoder 0 1 ; peak 3500 4 1 ; echo 150 0.3 0.25 ; reverb 0.85 0.25 ; gain 9
+Auto-Tune Star = autotune 0 1 ; hp 120 ; comp -26 3 4 ; peak 3000 4 1 ; chorus 0.4 2 8 0.25 ; echo 260 0.3 0.18 ; reverb 0.85 0.15 ; gain 8
+Ear Destroyer = hp 100 ; gain 24 ; clip 12 ; crush 4 10000 ; clip 3 ; gain -6
+
+# Removed because they sounded too much like another one. Delete the # to bring one back.
+# Walkie-Talkie = hp 350 ; lp 3200 ; comp -30 4 8 ; drive 3 ; crush 9 11000 ; radio 0.018 140 1400 ; lp 3600 ; gain -5
+# Police Dispatch = hp 400 ; lp 3000 ; comp -30 4 8 ; peak 1500 6 1 ; drive 3 ; siren 0.03 ; radio 0.015 90 1050 ; lp 3400 ; gain -5
+# Drive-Thru Speaker = hp 350 ; lp 2200 ; peak 900 8 2 ; clip 7 ; crush 6 7000 ; noise 0.008 ; dropout 0.4 120 ; gain -6
+# Broken Robot = vocoder 90 0.1 ; ring 45 0.5 ; stutter 0.2 60 ; crush 6 12000
+# Helium Balloon = pitch 5 4 ; peak 3000 6 1 ; hp 250
+# Baby Boss = pitch 12 7 ; vibrato 3 0.4 ; hp 300 ; lp 8000
+# Giant = pitch -6 -5 ; peak 120 6 1 ; reverb 0.75 0.15
+# Cave = echo 280 0.45 0.45 ; reverb 0.9 0.35
+# Helicopter Pilot = hp 350 ; hp 350 ; lp 3400 ; comp -30 5 9 ; peak 2200 5 1 ; drive 3 ; trem 22 0.25 ; rotor 11 0.3 ; radio 0.014 130 0 ; lp 3600 ; gain -1
+# Astronaut = hp 350 ; hp 350 ; lp 2800 ; lp 2800 ; comp -30 4 8 ; drive 2 ; radio 0.012 40 2525 ; lp 3600 ; gain 2
+# Xbox Lobby 2007 = hp 250 ; lp 3600 ; gain 14 ; clip 4 ; crush 7 8000 ; noise 0.01 ; lp 3600 ; gain -10
+# 8-Bit Game = hp 150 ; comp -30 6 12 ; crush 4 7500 ; lp 7000 ; gain 3
+# Space Tyrant = hp 180 ; comp -30 4 8 ; ring 30 1 ; drive 2.5 ; peak 1300 6 1 ; lp 6500 ; gain -2
+# Grandpa = pitch -2 -1 0.35 ; vibrato 4.2 0.8 ; trem 4.2 0.3 ; hp 130 ; peak 900 4 1 ; lp 5500 ; gain 3
+# Dark Lord = pitch -5 -3 ; hp 70 ; comp -28 3 5 ; peak 260 3 1 ; chorus 0.2 1 5 0.2 ; breath 0.04 ; reverb 0.72 0.1 ; gain 7
+# Ghost = pitch 1 2 ; layer 7 0.25 ; hp 250 ; vibrato 0.8 2.5 ; echo 330 0.3 0.2 ; reverb 0.88 0.32 ; gain 5
+# 1930s Newsreel = pitch 1 1.5 ; hp 380 ; hp 380 ; lp 3600 ; lp 3600 ; comp -30 4 8 ; peak 1500 5 1 ; drive 2 ; vibrato 0.6 0.5 ; crackle 14 0.12 ; noise 0.005 ; gain 1
+# Bee Swarm = comp -28 3 5 ; vocoder 190 0.03 ; trem 26 0.45 ; chorus 3 3 4 0.6 ; lp 8000 ; gain 4
+# Sad Auto-Tune = autotune 9 2 ; pitch -2 -1 ; hp 100 ; lp 8000 ; echo 400 0.4 0.25 ; reverb 0.93 0.3 ; gain 4
